@@ -4,17 +4,28 @@ import { createRoot } from 'react-dom/client'
 function App () {
   return (
     <>
+    <Header />
+    <div className='container mt-3'>
       <GameList />    
+    </div>
     </>
   );
 }
 
+function Header () {
+  return (
+      <header>
+        <nav className='navbar navbar-expand bg-dark border-bottom border-body' data-bs-theme="dark">
+          <div className='container'>
+            <a href="#" className='navbar-brand'>Rating App</a>
+          </div>
+        </nav>
+      </header>
+  );
+}
 
 function GameList () {
-
-
-
-  const game_item = [
+  const game_items = [
     {
         image : "1.webp",
         title : "Forza Horizon 5",
@@ -37,24 +48,28 @@ function GameList () {
   ];
 
   return (
-    <>
-    <Game 
-        image={ game_item[0].image }
-        title={ game_item[0].title }
-        description={ game_item[0].description }
-        rating={ game_item[0].rating }/>
-    </>
+    <div className='row row-cols-2 row-cols-md-3 row-cols-xl-4 g-4' id='game-list'>
+      {
+      game_items.map((game_item, index) => (
+        <div className='col'>
+            <Game key={ index } gameObj={game_item} /> 
+        </div>
+        ))
+      }
+    </div>
   );
 }
 
 
-function Game (props) {
+function Game ({gameObj}) {
   return (
-      <div>
-          <img src={ "/img/" + props.image } alt="" />
-          <h2>{ props.title }</h2>
-          <p>{ props.description }</p>
-          <span>{ props.rating }</span>
+      <div className='card shadow-sm'>
+          <img className='card-img-top p-2 p-md-3 border-bottom' src={ "/img/" + gameObj.image } alt="" />
+          <div className='card-body'>
+              <h2 className='card-title'>{ gameObj.title }</h2>
+              <p className='card-text'>{ gameObj.description }</p>
+              <span className='badge text-bg-success'>{ gameObj.rating }</span>
+          </div>
       </div>
   );
 }
@@ -66,3 +81,5 @@ createRoot(document.getElementById('root')).render(
     
   </StrictMode>,
 )
+
+
