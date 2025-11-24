@@ -39,10 +39,10 @@ function GameList () {
   return (
     <>
     <Game 
-        image={ items[0].image }
-        title={ items[0].title }
-        description={items[0].description}
-        rating={ items[0].rating }/>
+        image={ game_item[0].image }
+        title={ game_item[0].title }
+        description={ game_item[0].description }
+        rating={ game_item[0].rating }/>
     </>
   );
 }
